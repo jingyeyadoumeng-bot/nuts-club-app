@@ -60,3 +60,6 @@ Copied MIT-licensed source range JSON from jensbaagaard/poker-practice (GitHub) 
 
 ## Point display units
 - Member points and VIP rank thresholds, progression/maintenance, quest rewards and staff point operations display NP (NUTS POINT). Store currency remains pt, and chip units are unchanged. Existing balance values, database field names, RPCs, and tier thresholds are unchanged; this is a presentation-only change.
+
+- Monthly ranking prize labels now use NP, except the existing 300BB chip prize. Ranking scores continue to display chip growth in 点 (not NP). Prize quantities and actual awards were not changed.
+- For installed PWA updates: pwa-install.js polls app-version.json on foreground/periodically, prompts the member to reload for a newer release, and exposes a manual reload button. In future releases change APP_BUILD in pwa-install.js and app-version.json to the same new version, increment the script query version and service-worker cache version as appropriate. Avoid forcing navigation during member transactions; already-running old builds need one manual reload.
