@@ -53,3 +53,7 @@ Copied MIT-licensed source range JSON from jensbaagaard/poker-practice (GitHub) 
 - Migration: db/nuts_rotating_qr_self_checkout_and_staff_close.sql. The QR state is in a non-exposed schema, accessible only through role-checked RPCs. No service-role key in browser files.
 - Database verification includes expiry, rotation, duplicate active visit, self checkout, staff manual, bulk close, guest count, and role checks (rolled back).
 
+
+## QR scanner reliability patch (2026-12-26)
+- QR encoder/decoder are now hosted in the app (version-pinned with licenses). Staff QR has 4-module white margins and larger exact-pixel modules; member scanning uses full and cropped frames, supports standard QR links, photos and a 12-hex-character rotating fallback code. Both full QR and short code still require authentication and expire together after two minutes. 
+- Database patch: db/nuts_checkin_manual_code_fallback.sql. Existing visit/count/point logic is unchanged.
