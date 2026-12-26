@@ -13,7 +13,7 @@ async function load(){
  const claim=claims.find(c=>c.quest_id===q.id);
  const d=document.createElement('div');d.className='ticket';
  const title=document.createElement('strong');title.textContent=q.title;
- const detail=document.createElement('p');detail.textContent=(q.description||'')+' / 報酬 '+q.reward_points+'pt';
+ const detail=document.createElement('p');detail.textContent=(q.description||'')+' / 報酬 '+q.reward_points+' NP';
  const b=document.createElement('button');b.className='secondary';b.textContent=claim?({pending:'⏳ 承認待ち',approved:'✓ 達成済み',rejected:'却下済み'}[claim.status]||claim.status):'達成申請する';b.disabled=!!claim;
  b.onclick=async()=>{if(!confirm('「'+q.title+'」の達成を申請しますか？'))return;b.disabled=true;try{const r=await fetch(API+'/rest/v1/rpc/nuts_request_quest',{method:'POST',headers,body:JSON.stringify({p_quest_id:q.id})});if(!r.ok){const e=await r.json();throw Error(e.message||'申請できません')}await load()}catch(e){alert(e.message);b.disabled=false}};
  d.append(title,detail,b);host.append(d);
