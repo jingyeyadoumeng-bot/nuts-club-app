@@ -57,3 +57,6 @@ Copied MIT-licensed source range JSON from jensbaagaard/poker-practice (GitHub) 
 ## QR scanner reliability patch (2026-12-26)
 - QR encoder/decoder are now hosted in the app (version-pinned with licenses). Staff QR has 4-module white margins and larger exact-pixel modules; member scanning uses full and cropped frames, supports standard QR links, photos and a 12-hex-character rotating fallback code. Both full QR and short code still require authentication and expire together after two minutes. 
 - Database patch: db/nuts_checkin_manual_code_fallback.sql. Existing visit/count/point logic is unchanged.
+
+## Point display units
+- Member points and VIP rank thresholds, progression/maintenance, quest rewards and staff point operations display NP (NUTS POINT). Store currency remains pt, and chip units are unchanged. Existing balance values, database field names, RPCs, and tier thresholds are unchanged; this is a presentation-only change.
