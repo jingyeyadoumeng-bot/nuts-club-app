@@ -43,3 +43,13 @@ Added cash/tournament selector, effective stack (20–200 BB presets), ante, tou
 
 ## Imported preflop datasets (2026-10-28)
 Copied MIT-licensed source range JSON from jensbaagaard/poker-practice (GitHub) to data/ranges/Cash_100_GTO.json, MTT_20_GTO.json, MTT_40_GTO.json, MTT_100_GTO.json. Source credits: https://github.com/jensbaagaard/poker-practice. POKER LAB now loads these files asynchronously and displays per-hand raise/call/fold frequencies only for exact supported scenario selections (cash 100BB no ante, MTT chipEV 20/40/100BB with 1BB big blind ante, 6/8/9-handed). ICM and unsupported scenarios remain unavailable, not guessed. External dataset labels GTO; solver accuracy and original provenance have NOT been independently audited. Position mapping and sizing assumptions require QA before treating as authoritative. User-uploaded matching strategy takes priority. Check UI in Render deployment and perform regression tests.
+
+
+## Visit check-in update (2026-12-26)
+- Staff > 来店中 > 店舗QRを表示 issues a server-generated two-minute QR. It rotates automatically while the QR screen remains open. QR stop disables existing codes. Close all visits also disables QR.
+- Member > 来店チェックイン scans the store QR, displays active status and total visit count, and supports self checkout. Phone camera can open /checkin.html#code=... with a logged-in browser session. Old fixed QR codes are intentionally invalid.
+- Staff retains member QR scanning and member ID check-in, plus check-in directly from member search and one-click closing (with confirmation).
+- The existing nuts_visits and its partial unique index/guest count trigger remain the source of truth. No points, chips, or VIP rules were changed.
+- Migration: db/nuts_rotating_qr_self_checkout_and_staff_close.sql. The QR state is in a non-exposed schema, accessible only through role-checked RPCs. No service-role key in browser files.
+- Database verification includes expiry, rotation, duplicate active visit, self checkout, staff manual, bulk close, guest count, and role checks (rolled back).
+
