@@ -18,7 +18,7 @@ async function refreshVipRank(){
   document.getElementById('vip-progress-fill').style.width=progress+'%';
   document.getElementById('vip-progress-track').setAttribute('aria-valuenow',String(progress));
   document.getElementById('vip-progress-label').textContent=next?'NEXT RANK · '+next[0]:'MAX RANK · BLACK VIP';
-  document.getElementById('vip-progress-detail').textContent=next?'あと '+(next[1]-points).toLocaleString()+' pt で '+next[0]+' に昇格':'最高ランクに到達しています ✦';
+  document.getElementById('vip-progress-detail').textContent=next?'あと '+(next[1]-points).toLocaleString()+' NP で '+next[0]+' に昇格':'最高ランクに到達しています ✦';
   if(override&&override[0]!==current[0])document.getElementById('vip-progress-detail').textContent+='（スタッフ設定ランク適用中）';
   else if(activityRank&&activityRank[0]!==current[0])document.getElementById('vip-progress-detail').textContent+='（90日間のVIP維持条件により現在 '+tier+'）';
   document.querySelectorAll('.vip-tier-row').forEach(row=>row.classList.toggle('active',row.dataset.rank===tier));
