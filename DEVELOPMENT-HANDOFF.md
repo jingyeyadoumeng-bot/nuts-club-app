@@ -63,3 +63,9 @@ Copied MIT-licensed source range JSON from jensbaagaard/poker-practice (GitHub) 
 
 - Monthly ranking prize labels now use NP, except the existing 300BB chip prize. Ranking scores continue to display chip growth in 点 (not NP). Prize quantities and actual awards were not changed.
 - For installed PWA updates: pwa-install.js polls app-version.json on foreground/periodically, prompts the member to reload for a newer release, and exposes a manual reload button. In future releases change APP_BUILD in pwa-install.js and app-version.json to the same new version, increment the script query version and service-worker cache version as appropriate. Avoid forcing navigation during member transactions; already-running old builds need one manual reload.
+
+
+## VIP immediate rank promotion (2026-12-26)
+- Database migration: db/nuts_vip_immediate_promotion.sql. Existing profiles.total_points remains the rank NP source; balances and overrides are not recalculated from historical credits. Normal rank promotion happens transactionally with point updates, plus scheduled reconciliation. Existing 90-day maintenance applies only to PLATINUM/BLACK VIP, and existing 30-day comeback requirements remain. Successful maintenance renews the review date. Manual overrides retain priority.
+- Member card and rank progress share one renderer; current rank comes from VIP status (or explicit override). Refresh on member load, pull-to-refresh, foreground, and every 30 seconds when visible. PWA build 20261226-vip1.
+- SQL checks covered all threshold transitions, grace period, demotion and prevention of immediate bypass with transactional rollback. Existing 50,000 NP member is now GOLD.

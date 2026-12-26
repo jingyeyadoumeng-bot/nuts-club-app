@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const APP_BUILD='20261226-np2';
+const APP_BUILD='20261226-vip1';
 let updating=false,reg=null,refreshShown=false;
 function reloadApp(){
  if(updating)return;updating=true;
